@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkWindow" id="main_window">
+    <property name="title">SCR Viewer</property>
+    <property name="default-width">600</property>
+    <property name="default-height">500</property>
+    <property name="resizable">False</property>
+    <signal name="destroy" handler="on_window_destroy"/>
+    <child>
+      <object class="GtkBox" id="main_box">
+        <property name="orientation">vertical</property>
+        <child>
+          <object class="GtkMenuBar" id="menubar">
+            <child>
+              <object class="GtkMenuItem" id="file_menu_item">
+                <property name="label">Файл</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkScrolledWindow" id="scrolled_window">
+            <property name="hexpand">True</property>
+            <property name="vexpand">True</property>
+            <child>
+              <object class="GtkDrawingArea" id="drawing_area">
+                <property name="width-request">512</property>
+                <property name="height-request">384</property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+  <object class="GtkMenu" id="file_menu">
+    <child>
+      <object class="GtkMenuItem" id="open_menu_item">
+        <property name="label">Открыть</property>
+        <signal name="activate" handler="on_open_clicked"/>
+      </object>
+    </child>
+    <child>
+      <object class="GtkSeparatorMenuItem" id="separator1"/>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="quit_menu_item">
+        <property name="label">Выход</property>
+        <signal name="activate" handler="on_quit_clicked"/>
+      </object>
+    </child>
+  </object>
+</interface>
